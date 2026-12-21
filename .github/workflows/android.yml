@@ -1,0 +1,33 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build --workspace=apps/web
+      - run: npm install --workspace=apps/web @capacitor/core @capacitor/cli @capacitor/android
+      - working-directory: apps/web
+        run: npx cap add android && npx cap sync android
+      - working-directory: apps/web/android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kinpay-debug-apk
+          path: apps/web/android/app/build/outputs/apk/debug/app-debug.apk

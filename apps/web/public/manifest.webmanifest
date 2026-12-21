@@ -1,0 +1,9 @@
+{
+  "name": "KinPay",
+  "short_name": "KinPay",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10261d",
+  "theme_color": "#10261d",
+  "description": "Send, share, and track money with the people who matter."
+}
