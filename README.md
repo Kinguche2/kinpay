@@ -4,7 +4,7 @@ Repository: https://github.com/Kinguche2/kinpay
 
 KinPay is a TypeScript wallet for money between people: send and receive, Circle lending, claim codes, bills, savings, schedules, and payroll.
 
-This repository is an original implementation inspired by the public product structure of social-money apps. It is **not** affiliated with VitePays. Wallet balances in this build are sandbox funds.
+This repository is an original implementation inspired by the public product structure of social-money apps. Wallet balances in this build are sandbox funds.
 
 ## Structure
 
